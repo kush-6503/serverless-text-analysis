@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Text Insight Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-glow glow-1"></div>
+  <div class="page-glow glow-2"></div>
+
+  <main class="app-shell">
+    <header class="hero">
+      <div class="hero-badge">CS524 • AI-Powered Secure Web Application</div>
+      <h1>AI Text Insight Studio</h1>
+      <p class="hero-text">
+        Enter text below and analyze it using a serverless AWS backend.
+        The system returns sentiment, entities, key phrases, and readability insights.
+      </p>
+    </header>
+
+    <section class="workspace">
+      <div class="panel input-panel">
+        <div class="panel-head">
+          <h2>Input Text</h2>
+          <span class="status-chip" id="charCount">0 characters</span>
+        </div>
+
+        <label for="textInput" class="sr-only">Enter text to analyze</label>
+        <textarea
+          id="textInput"
+          placeholder="Paste or type your text here..."
+        ></textarea>
+
+        <div class="action-row">
+          <button id="analyzeBtn" class="primary-btn">Analyze with AI</button>
+          <button id="sampleBtn" class="secondary-btn" type="button">Load Sample</button>
+          <button id="clearBtn" class="ghost-btn" type="button">Clear</button>
+        </div>
+
+        <div class="helper-row">
+          <p class="helper-text">
+            Recommended: 1–4 sentences for a clean demo screenshot.
+          </p>
+          <p class="helper-text" id="messageBox"></p>
+        </div>
+      </div>
+
+      <div class="panel output-panel">
+        <div class="panel-head">
+          <h2>Analysis Results</h2>
+          <span class="status-chip neutral-chip" id="resultStatus">Waiting for input</span>
+        </div>
+
+        <div id="loadingBox" class="loading-box hidden">
+          <div class="spinner"></div>
+          <p>Analyzing text using the AWS Lambda backend...</p>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">✨</div>
+          <h3>Your insights will appear here</h3>
+          <p>
+            Submit some text to view sentiment, entities, key phrases, and readability metrics.
+          </p>
+        </div>
+
+        <div id="resultsGrid" class="results-grid hidden">
+          <article class="result-card sentiment-card">
+            <div class="card-top">
+              <h3>Sentiment Analysis</h3>
+              <span id="sentimentBadge" class="sentiment-badge neutral">NEUTRAL</span>
+            </div>
+            <div class="metric-row">
+              <div class="metric-box">
+                <span class="metric-label">Overall</span>
+                <span id="sentimentOverall" class="metric-value">-</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Confidence</span>
+                <span id="sentimentConfidence" class="metric-value">-</span>
+              </div>
+            </div>
+
+            <div class="score-grid">
+              <div class="score-item">
+                <span>Positive</span>
+                <strong id="scorePositive">-</strong>
+              </div>
+              <div class="score-item">
+                <span>Negative</span>
+                <strong id="scoreNegative">-</strong>
+              </div>
+              <div class="score-item">
+                <span>Neutral</span>
+                <strong id="scoreNeutral">-</strong>
+              </div>
+              <div class="score-item">
+                <span>Mixed</span>
+                <strong id="scoreMixed">-</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="result-card">
+            <div class="card-top">
+              <h3>Named Entities</h3>
+              <span class="mini-tag" id="entityCount">0 found</span>
+            </div>
+            <div id="entityList" class="pill-list"></div>
+          </article>
+
+          <article class="result-card">
+            <div class="card-top">
+              <h3>Key Phrases</h3>
+              <span class="mini-tag" id="phraseCount">0 found</span>
+            </div>
+            <div id="phraseList" class="stack-list"></div>
+          </article>
+
+          <article class="result-card">
+            <div class="card-top">
+              <h3>Readability & Text Stats</h3>
+              <span class="mini-tag" id="readabilityLevel">N/A</span>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-tile">
+                <span class="stat-label">Readability Score</span>
+                <strong id="readabilityScore">-</strong>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label">Words</span>
+                <strong id="wordCount">-</strong>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label">Sentences</span>
+                <strong id="sentenceCount">-</strong>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label">Avg. Words / Sentence</span>
+                <strong id="avgWords">-</strong>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label">Characters</span>
+                <strong id="characterCount">-</strong>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-label">Stored In</span>
+                <strong id="storageStatus">S3</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Built for CS524 Final Project • AWS S3 + Lambda + CloudFront + CloudWatch</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
