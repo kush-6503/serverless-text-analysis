@@ -33,5 +33,11 @@ python -m pytest -q tests
 2. Create a Python 3.12 Lambda with `s3:PutObject` on `results/*` only, and add a Function URL with CORS restricted to your site.
 3. Set `API_URL` in `frontend/script.js`, upload `frontend/` to S3 and serve it through CloudFront.
 
+## Course deployment
+The CS524 version ran on AWS (AWS Academy lab) and is not a live service now.
+- CloudWatch dashboard and error alarm for the Lambda function
+- SNS topic with a confirmed email subscription for alerts
+- Fixed a CORS failure caused by duplicate CORS headers
+
 ## Limitations
 The course version used an unauthenticated Function URL. Add authentication, request-size limits and throttling before any public use.
