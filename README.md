@@ -1,5 +1,7 @@
 # Serverless Text Analysis on AWS
 
+**Stack:** Python · AWS Lambda · S3 · CloudFront · CloudWatch · JavaScript
+
 Web app that sends text to an AWS Lambda function and returns sentiment, entities, key phrases and readability statistics. Built as a Stevens CS524 (Cloud Computing) final project.
 
 ![Screenshot](docs/screenshot.png)
